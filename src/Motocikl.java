@@ -2,7 +2,7 @@ public class Motocikl extends Vozilo {
 
     private String tipMotora;
 
-    public Motocikl(int regBroj, String marka, int godProiz, String tipMotora) {
+    public Motocikl(String regBroj, String marka, int godProiz, String tipMotora) {
         super(regBroj, marka, godProiz);
         this.tipMotora = tipMotora;
     }

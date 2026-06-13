@@ -1,23 +1,24 @@
 public class Vozilo {
 
-    private int regBroj;
+    private String regBroj;
     private String marka;
     private int godProiz;
 
-    public Vozilo(int regBroj, String marka, int godProiz) {
+    public Vozilo(String regBroj, String marka, int godProiz) throws NeispravniPodaciException {
         this.regBroj = regBroj;
         this.marka = marka;
         this.godProiz = godProiz;
+
+        if(godProiz <1886){
+            throw new NeispravniPodaciException("Neispravan unos");
+        }
     }
 
-    public int getRegBroj() {
-        if(regBroj <0){
-            throw new IllegalArgumentException("Neispravan unos");
-        }
+    public String getRegBroj() throws NeispravniPodaciException {
         return regBroj;
     }
 
-    public void setRegBroj(int regBroj) {
+    public void setRegBroj(String regBroj) {
         this.regBroj = regBroj;
     }
 
@@ -29,10 +30,7 @@ public class Vozilo {
         this.marka = marka;
     }
 
-    public int getGodProiz() {
-        if(godProiz <0){
-            throw new IllegalArgumentException("Neispravan unos");
-        }
+    public int getGodProiz() throws NeispravniPodaciException {
         return godProiz;
     }
 

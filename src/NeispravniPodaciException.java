@@ -1,21 +1,5 @@
-public class NeispravniPodaciException extends Exception {
-
-    private String Vozilo;
-
-    public NeispravniPodaciException() {
-        super();
-    }
-
-    public NeispravniPodaciException(String message, String vozilo) {
+public class NeispravniPodaciException extends RuntimeException {
+    public NeispravniPodaciException(String message) {
         super(message);
-        this.Vozilo = vozilo;
-    }
-
-    public String getVozilo() {
-        return Vozilo;
-    }
-
-    public void setVozilo(String vozilo) {
-        Vozilo = vozilo;
     }
 }

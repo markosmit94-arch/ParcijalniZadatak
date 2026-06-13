@@ -5,7 +5,6 @@ public class Main {
 
         EvidencijaVozila evidencija = new EvidencijaVozila();
         boolean izbor=true;
-        FileWriter fw=new FileWriter("vozilo.txt");
 
         try(BufferedReader br = new BufferedReader(new InputStreamReader(System.in))){
 
@@ -20,7 +19,7 @@ public class Main {
                 if(opcija.equals("1") || opcija.equals("Automobil")){
                     System.out.println("Unesite podatke o automobilu: ");
                     System.out.print("Registracijski broj: ");
-                    int regBroj = Integer.parseInt(br.readLine());
+                    String regBroj = br.readLine();
                     System.out.print("Marka: ");
                     String marka = br.readLine();
                     System.out.print("Godina proizvodnje: ");
@@ -35,7 +34,7 @@ public class Main {
                 else if(opcija.equals("2") || opcija.equals("Motocikl")){
                     System.out.println("Unesite podatke o motociklu: ");
                     System.out.print("Registracijski broj: ");
-                    int regBroj2 = Integer.parseInt(br.readLine());
+                    String regBroj2 = br.readLine();
                     System.out.print("Marka: ");
                     String marka2 = br.readLine();
                     System.out.print("Godina proizvodnje: ");
@@ -51,7 +50,7 @@ public class Main {
                     break;
                 }
 
-                else throw new RuntimeException("Neispravan unos");
+                else throw new NeispravniPodaciException("Neispravan unos");
             }
         }
 
@@ -59,11 +58,7 @@ public class Main {
             throw new RuntimeException(e);
         }
 
-        for (Vozilo vozilo : evidencija.getEvidencija()) {
-            fw.write(vozilo.prikaziPodatke());
-        }
-        fw.close();
-
-        evidencija.ucitajPodatkeIzDatoteke();
+        evidencija.spremiPodatkeUDatoteku("vozilo.txt");
+        evidencija.ucitajPodatkeIzDatoteke("vozilo.txt");
     }
 }
